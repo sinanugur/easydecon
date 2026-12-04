@@ -310,6 +310,16 @@ def test_shared_with_roles_excludes_negative_from_phase1():
     assert "negative" not in set(phase1["marker_role"])
 
 
+def test_phase_marker_tables_accept_group_as_multiindex_level_and_column():
+    markers = _manual_role_markers().assign(batch="batch_1")
+    markers = markers.set_index(["group", "batch"], drop=False)
+
+    phase1, phase2, _ = resolve_phase_marker_tables(markers)
+
+    assert not phase1.empty
+    assert not phase2.empty
+
+
 def test_shared_ucell_includes_negative_in_phase2():
     _, phase2, _ = resolve_phase_marker_tables(_manual_role_markers(), method="ucell")
 
@@ -399,6 +409,7 @@ def test_run_easydecon_phase_specific_reference_ucell():
         marker_roles="phase_specific",
         method="ucell",
         filtering_algorithm="quantile",
+        phase1_output_stat="expression",
         min_markers=1,
         log2fc_min=0,
         pval_cutoff=1.0,
@@ -422,6 +433,7 @@ def test_run_easydecon_phase_specific_reference_non_ucell():
         marker_roles="phase_specific",
         method="wjaccard",
         filtering_algorithm="quantile",
+        phase1_output_stat="expression",
         min_markers=1,
         log2fc_min=0,
         pval_cutoff=1.0,
@@ -448,6 +460,7 @@ def test_run_easydecon_phase_specific_prepared_markers():
         marker_roles="phase_specific",
         method="ucell",
         filtering_algorithm="quantile",
+        phase1_output_stat="expression",
         min_markers=1,
         log2fc_min=0,
         pval_cutoff=1.0,
@@ -466,6 +479,7 @@ def test_run_easydecon_phase_specific_manual_marker_table():
         marker_roles="phase_specific",
         method="ucell",
         filtering_algorithm="quantile",
+        phase1_output_stat="expression",
         min_markers=1,
         log2fc_min=0,
         pval_cutoff=1.0,
@@ -513,6 +527,7 @@ def test_default_shared_workflow_remains_unchanged():
             log2fc_min=0,
         ),
         filtering_algorithm="quantile",
+        phase1_output_stat="expression",
         method="jaccard",
         min_markers=1,
         log2fc_min=0,
