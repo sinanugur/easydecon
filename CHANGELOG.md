@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.1.9
+
+### Added
+
+- Bulk differential-expression signature preparation, spatial mapping, and
+  plotting with directional and cell-type summaries.
+- Bulk-to-niche enrichment, supporting-program mapping, and selected-interface
+  analysis with diagnostic plots.
+- Connected bulk-program island detection with optional niche composition
+  summaries and plotting.
+
+### Changed
+
+- Spatial niche detection now uses bounded-memory smoothing and prediction,
+  supports MiniBatchKMeans, and can report progress and peak memory use.
+
+### Fixed
+
+- Marker tables with group names present in both MultiIndex levels and columns
+  no longer fail during standardization or phase-specific marker resolution.
+
 ## 0.1.8
 
 ### Added
