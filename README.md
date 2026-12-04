@@ -47,18 +47,7 @@ prepared_markers = ed.prepare_markers(
 result = ed.run_easydecon(sdata=sdata, prepared_markers=prepared_markers)
 ```
 
-`"signed"` infers positive and negative roles from signed DE log fold changes
-while preserving explicit `marker_role` values. With `marker_roles="shared"`,
-the prepared DE table is reused by both phases: Phase 1 uses
-positive/presence-style evidence, while UCell can also use negative markers
-for discrimination.
-
-`run_easydecon()` returns an `EasyDeconResult` by default. Useful fields are
-`markers_df`, `phase1_result`, `phase2_result`, `priors_df`, `likelihoods_df`,
-`posterior_df`, `assigned_labels`, and `diagnostics`.
-
-The defaults implement the recommended workflow. Override only the controls
-you need:
+Then run the main workflow.
 
 ```python
 result = ed.run_easydecon(
